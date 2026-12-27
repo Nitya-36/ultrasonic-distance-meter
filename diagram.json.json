@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "author": "Nitya Yadav",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-arduino-uno", "id": "uno", "top": 200, "left": 0 },
+    { "type": "wokwi-hc-sr04", "id": "hc", "top": 0, "left": 280 },
+    { "type": "wokwi-led", "id": "g", "top": 0, "left": 0, "attrs": { "color": "green" } },
+    { "type": "wokwi-led", "id": "y", "top": 0, "left": 70, "attrs": { "color": "yellow" } },
+    { "type": "wokwi-led", "id": "r", "top": 0, "left": 140, "attrs": { "color": "red" } },
+    { "type": "wokwi-resistor", "id": "r1", "top": 90, "left": 0, "attrs": { "value": "220" } },
+    { "type": "wokwi-resistor", "id": "r2", "top": 115, "left": 70, "attrs": { "value": "220" } },
+    { "type": "wokwi-resistor", "id": "r3", "top": 140, "left": 140, "attrs": { "value": "220" } }
+  ],
+  "connections": [
+    ["uno:2", "r1:1", "green", []],
+    ["r1:2", "g:A", "green", []],
+    ["uno:3", "r2:1", "gold", []],
+    ["r2:2", "y:A", "gold", []],
+    ["uno:4", "r3:1", "red", []],
+    ["r3:2", "r:A", "red", []],
+    ["g:C", "uno:GND.1", "black", []],
+    ["y:C", "uno:GND.1", "black", []],
+    ["r:C", "uno:GND.1", "black", []],
+    ["hc:VCC", "uno:5V", "red", []],
+    ["hc:GND", "uno:GND.2", "black", []],
+    ["hc:TRIG", "uno:9", "blue", []],
+    ["hc:ECHO", "uno:10", "purple", []]
+  ]
+}
